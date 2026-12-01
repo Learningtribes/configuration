@@ -90,7 +90,12 @@
 # If there is a common user for migrations run migrations using his username
 # and credentials. If not we use the xqueue mysql user
 - name: Migrate
-  shell: "{{ xqueue_venv_bin }}/django-admin.py migrate --noinput --settings=xqueue.{{ XQUEUE_SETTINGS }} --pythonpath={{ xqueue_code_dir }}"
+  # Scope to lt_queue. XQueue shares its MySQL instance with the platform, and that
+  # history is half-applied for the platform's own apps (auth stops at 0006, sites.0002
+  # is pending). A bare `migrate` starts applying those too and fails partway, leaving a
+  # state no later run can repair. lt_queue's migrations declare no external
+  # dependencies, so naming the app applies its migrations and nothing else.
+  shell: "{{ xqueue_venv_bin }}/django-admin migrate lt_queue --noinput --settings=xqueue.{{ XQUEUE_SETTINGS }} --pythonpath={{ xqueue_code_dir }}"
   become_user: "{{ xqueue_user }}"
   environment:
     DB_MIGRATION_USER: "{{ COMMON_MYSQL_MIGRATE_USER }}"
@@ -103,7 +108,7 @@
     - migrate:db
 
 - name: Create users
-  shell: "{{ xqueue_venv_bin }}/django-admin.py update_users --settings=xqueue.{{ XQUEUE_SETTINGS }} --pythonpath={{ xqueue_code_dir }}"
+  shell: "{{ xqueue_venv_bin }}/django-admin update_users --settings=xqueue.{{ XQUEUE_SETTINGS }} --pythonpath={{ xqueue_code_dir }}"
   become_user: "{{ xqueue_user }}"
   environment:
     XQUEUE_CFG: '{{ COMMON_CFG_DIR }}/xqueue.yml'
