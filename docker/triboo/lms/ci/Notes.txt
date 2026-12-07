@@ -1,0 +1,10 @@
+# install testing requirement file
+pip install -r requirements-testing.py3
+#
+# edit file /home/lms/.local/lib/python3.13/site-packages/debug_toolbar_mongo/panel.py
+try:
+    from debug_toolbar.panels import DebugPanel
+except ImportError:
+    from debug_toolbar.panels import Panel as DebugPanel
+#
+# add lms.env.json, lms.auth.json, cms.env.json, cms.auth.json files

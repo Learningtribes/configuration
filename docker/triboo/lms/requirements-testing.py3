@@ -1,4 +1,8 @@
+coverage==7.10.7
 cssselect==1.4.0
+django-debug-toolbar==8.0.0
+django-debug-toolbar-mongo==0.1.10
+execnet==2.1.1
 factory_boy==3.3.3
 Faker==37.8.0
 freezegun==1.5.5
@@ -9,8 +13,12 @@ pluggy==1.6.0
 py-partiql-parser==0.6.3
 pyquery==2.0.1
 pytest==8.4.2
+pytest-attrib==0.1.3
+pytest-cov==6.2.1
 pytest-django==4.11.1
+pytest-randomly==3.16.0
 pytest-timeout==2.4.0
+pytest-xdist==3.8.0
 responses==0.26.3
 testfixtures==12.4.0
 Werkzeug==3.1.9
