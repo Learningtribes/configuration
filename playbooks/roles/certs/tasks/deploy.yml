@@ -81,13 +81,27 @@
     state: absent
   when: CERTS_GIT_IDENTITY != "none"
 
+# Two tasks rather than one with a conditional `virtualenv_python`, because passing an empty string
+# makes Ansible build the venv with the literal `''`. When `certs_python_interpreter` is unset the
+# module keeps its default behaviour, so nothing changes for a host still on the 2.7 line.
 - name: Install python requirements
+  pip:
+    requirements: "{{ certs_requirements_file }}"
+    virtualenv: "{{ certs_venv_dir }}"
+    virtualenv_python: "{{ certs_python_interpreter }}"
+    state: present
+    extra_args: "-i {{ COMMON_PYPI_MIRROR_URL }}"
+  become_user: "{{ certs_user }}"
+  when: certs_python_interpreter | length > 0
+
+- name: Install python requirements (interpreter inherited from the playbook)
   pip:
     requirements: "{{ certs_requirements_file }}"
     virtualenv: "{{ certs_venv_dir }}"
     state: present
     extra_args: "-i {{ COMMON_PYPI_MIRROR_URL }}"
   become_user: "{{ certs_user }}"
+  when: certs_python_interpreter | length == 0
 
   # call supervisorctl update. this reloads
   # the supervisorctl config and restarts

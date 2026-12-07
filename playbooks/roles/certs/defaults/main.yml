@@ -80,6 +80,15 @@ certs_git_ssh: /tmp/git_ssh.sh
 certs_git_identity: "{{ certs_app_dir }}/certs-git-identity"
 certs_requirements_file: "{{ certs_code_dir }}/requirements.txt"
 certs_version: 'master'
+# Interpreter used to build the virtualenv. Left empty, Ansible's `pip` module falls back to whatever
+# Python is running the playbook — on this platform's Ubuntu 16.04 hosts that is 2.7, which is fine
+# while `certs_version` names the 2.7 line and wrong the moment it names `py3-master`.
+#
+# Deliberately empty rather than guessed: the Python 3.13 interpreter on these hosts has not been
+# established (nothing else in this repository provisions one), and a wrong path here fails at deploy
+# time in a way that is easy to misread as a code problem. Set it to the real interpreter when the
+# cutover window is planned, e.g. `certs_python_interpreter: /usr/bin/python3.13`.
+certs_python_interpreter: ''
 certs_gpg_dir: "{{ certs_app_dir }}/gnupg"
 certs_env_config:
   # CERTS_DATA is legacy, not used
