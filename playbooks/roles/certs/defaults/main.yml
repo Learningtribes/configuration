@@ -23,6 +23,12 @@ CERTS_QUEUE_PASS: "password"
 # AWS credentials for certificate upload
 CERTS_AWS_KEY: ""
 CERTS_AWS_ID: ""
+# Base URL of the S3 service. Empty means real AWS for the region, which is the production value
+# and the agent's own default; a URL points the agent at a local S3-compatible service such as the
+# devstack LocalStack (docker/py313/localstack in the devstack repository).
+CERTS_AWS_ENDPOINT: ""
+# Region of the bucket. Left empty the agent falls back to us-east-1, which is what production uses.
+CERTS_AWS_REGION: ""
 # GPG key ID, defaults to the dummy key
 CERTS_KEY_ID: "FEF8D954"
 # Contents of the identity for a private
@@ -41,10 +47,15 @@ CERTS_WEB_ROOT: "{{ certs_data_dir }}/www-data"
 CERTS_URL: "http://localhost:{{ CERTS_NGINX_PORT }}"
 CERTS_DOWNLOAD_URL: "http://localhost:{{ CERTS_NGINX_PORT }}"
 CERTS_VERIFY_URL: "http://localhost:{{ CERTS_NGINX_PORT }}"
-# Set to false if using s3 or if you don't want certificates
-# copied to the web root
-CERTS_COPY_TO_WEB_ROOT: true
-CERTS_S3_UPLOAD: false
+# S3 is the only certificate destination since the storage migration completed (edx-certificates
+# PR #20, 2024). CERTS_COPY_TO_WEB_ROOT and CERTS_S3_UPLOAD used to select between the web root
+# and S3; both flags were removed from the agent in edx-certificates 61e9ad5. This role had them
+# defaulting to true/false, which was the opposite of production and therefore misleading.
+#
+# The service that receives the certificates is chosen by CERTS_AWS_ENDPOINT instead: empty means
+# real AWS, a URL means a local S3-compatible endpoint. Note that a local endpoint is path-style
+# (http://host:port/<bucket>/<key>) rather than virtual-host-style, so CERTS_DOWNLOAD_URL must be
+# set explicitly for one — the agent only derives '<bucket>.s3.amazonaws.com' when this is empty.
 
 # Can be set to a different repo for private
 # templates, fonts, etc.
@@ -84,8 +95,6 @@ certs_env_config:
   CERT_URL: "{{ CERTS_URL }}"
   CERT_DOWNLOAD_URL: "{{ CERTS_DOWNLOAD_URL }}"
   CERT_WEB_ROOT: "{{ CERTS_WEB_ROOT }}"
-  COPY_TO_WEB_ROOT: "{{ CERTS_COPY_TO_WEB_ROOT }}"
-  S3_UPLOAD: "{{ CERTS_S3_UPLOAD }}"
   CERT_VERIFY_URL: "{{ CERTS_VERIFY_URL }}"
   TEMPLATE_DATA_DIR: "{{ CERTS_TEMPLATE_DATA_DIR }}"
 
@@ -97,3 +106,5 @@ certs_auth_config:
   CERT_KEY_ID: "{{ CERTS_KEY_ID }}"
   CERT_AWS_ID: "{{ CERTS_AWS_ID }}"
   CERT_AWS_KEY: "{{ CERTS_AWS_KEY }}"
+  CERT_AWS_ENDPOINT: "{{ CERTS_AWS_ENDPOINT }}"
+  CERT_AWS_REGION: "{{ CERTS_AWS_REGION }}"
