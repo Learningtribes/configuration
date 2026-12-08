@@ -7,4 +7,8 @@ try:
 except ImportError:
     from debug_toolbar.panels import Panel as DebugPanel
 #
-# add lms.env.json, lms.auth.json, cms.env.json, cms.auth.json files
+# add lms.env.json, lms.auth.json, cms.env.json, cms.auth.json files into initial base image
+#
+# create folder in initial base image
+mkdir /edx/var/log/cms
+mkdir /edx/var/log/lms

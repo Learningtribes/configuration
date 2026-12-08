@@ -1,7 +1,8 @@
 coverage==7.10.7
 cssselect==1.4.0
-django-debug-toolbar==8.0.0
-django-debug-toolbar-mongo==0.1.10
+diff-cover==0.9.8
+#django-debug-toolbar==8.0.0
+#django-debug-toolbar-mongo==0.1.10
 execnet==2.1.1
 factory_boy==3.3.3
 Faker==37.8.0
@@ -9,6 +10,7 @@ freezegun==1.5.5
 httpretty==1.1.4
 iniconfig==2.1.0
 moto==5.2.5
+nose==1.3.7
 pluggy==1.6.0
 py-partiql-parser==0.6.3
 pyquery==2.0.1
