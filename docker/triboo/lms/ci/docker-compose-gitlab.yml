@@ -1,0 +1,24 @@
+services:
+  mongo:
+    command: ["mongod"] 
+    container_name: "mongo"
+    image: mongo:8.0.38
+  edxapp:
+    entrypoint: ["/bin/bash"]
+    container_name: "edxapp"
+    depends_on:
+      - "mongo"
+    stdin_open: true
+    tty: true
+    environment:
+      - MONGO_HOST=mongo
+      - EDXAPP_TEST_MONGO_HOST=mongo
+      - NO_PYTHON_UNINSTALL=1
+      - NO_PREREQ_INSTALL=1
+      - TESTING=True
+    image: localhost/local/lms:py3
+    volumes:
+      - ..:/edx/app/edxapp/edx-platform
+networks:
+  default:
+    name: "edxapp_ci_default"

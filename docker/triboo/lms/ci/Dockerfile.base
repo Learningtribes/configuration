@@ -1,0 +1,15 @@
+FROM python:3.13-slim
+RUN apt-get update && apt-get install -y --no-install-recommends git libsasl2-dev libldap2-dev libssl-dev gettext libxml2-dev libxmlsec1-dev libxslt1-dev libxmlsec1t64-openssl xmlsec1 pkg-config default-libmysqlclient-dev curl build-essential libglib2.0-0t64 libx11-6 libxext6 libxrender1 graphviz && rm -rf /var/lib/apt/lists/*
+RUN mkdir -p /edx/app/edxapp /edx/app/edxapp/themes /edx/var/edxapp/staticfiles /edx/var/edxapp/data /edx/var/log/edx/lms /edx/var/log/edx/cms /edx/var/log/tracking
+ENV NVM_DIR="/root/.nvm"
+RUN curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.1/install.sh | bash
+RUN echo 'export NVM_DIR="$HOME/.nvm"' >> ~/.bashrc \
+    && echo '[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"' >> ~/.bashrc
+RUN . "$NVM_DIR/nvm.sh" \
+    && nvm install 16.20.2
+ENV PATH="/root/.nvm/versions/node/v16.20.2/bin:/edx/app/edxapp/edx-platform/node_modules/.bin:$PATH"
+ENV LANG="en_US.UTF-8"
+ENV CONFIG_ROOT="/edx/app/edxapp"
+ENV PYTHONPATH="/edx/app/edxapp/edx-platform"
+WORKDIR /edx/app/edxapp/edx-platform
+ENTRYPOINT ["/bin/bash"]
