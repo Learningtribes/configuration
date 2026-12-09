@@ -23,6 +23,7 @@ npm cache clean -f
 npm install
 pip install --no-cache-dir -r requirements.txt
 pip install --no-cache-dir -r requirements-testing.txt
+pip install -e .
 
 
 # nose dependency issue
