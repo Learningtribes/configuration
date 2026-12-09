@@ -1,5 +1,5 @@
 #!/bin/bash -x
-set -e 
+#set -e 
 
 # reqiured
 mkdir /edx/var/log/cms
