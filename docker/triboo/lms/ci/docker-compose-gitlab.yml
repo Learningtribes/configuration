@@ -16,7 +16,7 @@ services:
       - NO_PYTHON_UNINSTALL=1
       - NO_PREREQ_INSTALL=1
       - TESTING=True
-    image: localhost/local/lms:py3
+    image: ltdps/ci-py3:1796796462
     volumes:
       - ..:/edx/app/edxapp/edx-platform
 networks:
