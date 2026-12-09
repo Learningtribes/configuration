@@ -12,6 +12,8 @@ cp ci/patch_env_common.py /tmp/patch_env_common.py
 python /tmp/patch_env_common.py
 cp ci/patch_env_test.py /tmp/patch_env_test.py
 python /tmp/patch_env_test.py
+cp ci/patch_logsettings.py3 /tmp/patch_logsettings.py
+python /tmp/patch_logsettings.py
 
 
 # install dependencies
