@@ -467,7 +467,7 @@
   with_items:
     - '{{ edxapp_venv_bin }}/python'
     - '{{ edxapp_venv_bin }}/pip'
-    - '{{ edxapp_venv_bin }}/django-admin.py'
+    - '{{ edxapp_venv_bin }}/django-admin'
     - '{{ edxapp_code_dir }}/manage.py'
   tags:
     - install
