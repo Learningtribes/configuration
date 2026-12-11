@@ -1,3 +1,6 @@
+# Create base docker image for Unit tests
+# docker build -t ltdps/ci-py3:$(date +%s) -f Dockerfile.base .
+
 FROM python:3.13-slim
 RUN apt-get update && apt-get install -y --no-install-recommends git libsasl2-dev libldap2-dev libssl-dev gettext libxml2-dev libxmlsec1-dev libxslt1-dev libxmlsec1t64-openssl xmlsec1 pkg-config default-libmysqlclient-dev curl build-essential libglib2.0-0t64 libx11-6 libxext6 libxrender1 graphviz && rm -rf /var/lib/apt/lists/*
 RUN mkdir -p /edx/app/edxapp /edx/app/edxapp/themes /edx/var/edxapp/staticfiles /edx/var/edxapp/data /edx/var/log/edx/lms /edx/var/log/edx/cms /edx/var/log/tracking
