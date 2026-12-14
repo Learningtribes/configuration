@@ -41,6 +41,10 @@ XQUEUE_SWIFT_AUTH_URL: !!null
 XQUEUE_SWIFT_AUTH_VERSION: !!null
 XQUEUE_SWIFT_REGION_NAME: !!null
 
+# xqueue.production refuses to start on its bundled (public) key, so every deployment has to set
+# its own: leaving this null stops the service at start-up instead of running on a published key.
+XQUEUE_SECRET_KEY: !!null
+
 XQUEUE_BASIC_AUTH_USER: "{{ COMMON_HTPASSWD_USER }}"
 XQUEUE_BASIC_AUTH_PASSWORD: "{{ COMMON_HTPASSWD_PASS }}"
 XQUEUE_DJANGO_USERS:
@@ -79,6 +83,7 @@ XQUEUE_CLOUDWATCH_QUEUE_COUNT_METRICS: !!null
 # This block of config is dropped into /edx/etc/xqueue.yml
 # and is read in by xqueue.XQUEUE_SETTINGS
 XQUEUE_CONFIG:
+  SECRET_KEY: "{{ XQUEUE_SECRET_KEY }}"
   XQUEUES: "{{ XQUEUE_QUEUES }}"
   LOGGING_ENV: "{{ XQUEUE_LOGGING_ENV }}"
   SYSLOG_SERVER: "{{ XQUEUE_SYSLOG_SERVER }}"
