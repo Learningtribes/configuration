@@ -163,7 +163,7 @@ data:
         "CSRF_COOKIE_SECURE": false, 
         "DATA_DIR": "/edx/var/edxapp", 
         "DEFAULT_FEEDBACK_EMAIL": "support.triboo@foundever.com",
-        "DEFAULT_FILE_STORAGE": "django.core.files.storage.FileSystemStorage", 
+        "DEFAULT_FILE_STORAGE": "storages.backends.s3boto3.S3Boto3Storage", 
         "DEFAULT_FROM_EMAIL": "registration.triboo@foundever.com",
         "DEFAULT_FROM_EMAIL_ALIAS": "Triboo", 
         "DEFAULT_JWT_ISSUER": {

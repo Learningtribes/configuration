@@ -92,7 +92,7 @@ data:
                 "USER": "py3_admin"
             }
         }, 
-        "DEFAULT_FILE_STORAGE": "django.core.files.storage.FileSystemStorage", 
+        "DEFAULT_FILE_STORAGE": "storages.backends.s3boto3.S3Boto3Storage", 
         "DJFS": {
             "acl": "public-read", 
             "aws_access_key_id": "", 
