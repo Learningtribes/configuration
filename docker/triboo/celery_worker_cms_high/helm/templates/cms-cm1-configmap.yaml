@@ -1,0 +1,211 @@
+apiVersion: v1
+data:
+  cms.auth.json: |
+    {
+        "AWS_ACCESS_KEY_ID": "", 
+        "AWS_QUERYSTRING_AUTH": true, 
+        "AWS_S3_CUSTOM_DOMAIN": null, 
+        "AWS_SECRET_ACCESS_KEY": "", 
+        "AWS_STORAGE_BUCKET_NAME": "py3-default", 
+        "BRANCH_IO_KEY": "", 
+        "CELERY_BROKER_PASSWORD": "py3_password", 
+        "CELERY_BROKER_USER": "py3_admin", 
+        "CONTENTSTORE": {
+            "ADDITIONAL_OPTIONS": {}, 
+            "DOC_STORE_CONFIG": {
+                "collection": "modulestore", 
+                "connectTimeoutMS": 2000, 
+                "db": "py3_edxapp", 
+                "host": [
+                    "mongodb.everlearn.svc.cluster.local"
+                ], 
+                "password": "py3_password", 
+                "port": 27017, 
+                "read_preference": "PRIMARY", 
+                "replicaSet": "", 
+                "socketTimeoutMS": 3000, 
+                "ssl": false, 
+                "user": "py3_admin"
+            }, 
+            "ENGINE": "xmodule.contentstore.mongo.MongoContentStore", 
+            "OPTIONS": {
+                "db": "py3_edxapp", 
+                "host": [
+                    "mongodb.everlearn.svc.cluster.local"
+                ], 
+                "password": "py3_password", 
+                "port": 27017, 
+                "ssl": false, 
+                "user": "py3_admin"
+            }
+        }, 
+        "CREDIT_PROVIDER_SECRET_KEYS": {}, 
+        "DATABASES": {
+            "default": {
+                "ATOMIC_REQUESTS": true, 
+                "CONN_MAX_AGE": 0, 
+                "ENGINE": "django.db.backends.mysql", 
+                "HOST": "mysql.everlearn.svc.cluster.local", 
+                "NAME": "py3_edxapp", 
+                "OPTIONS": {}, 
+                "PASSWORD": "py3_password", 
+                "PORT": "3306", 
+                "USER": "py3_admin"
+            }, 
+            "read_replica": {
+                "CONN_MAX_AGE": 0, 
+                "ENGINE": "django.db.backends.mysql", 
+                "HOST": "mysql.everlearn.svc.cluster.local", 
+                "NAME": "py3_edxapp", 
+                "OPTIONS": {}, 
+                "PASSWORD": "py3_password", 
+                "PORT": "3306", 
+                "USER": "py3_admin"
+            }, 
+            "student_module_history": {
+                "CONN_MAX_AGE": 0, 
+                "ENGINE": "django.db.backends.mysql", 
+                "HOST": "mysql.everlearn.svc.cluster.local", 
+                "NAME": "py3_edxapp_csmh", 
+                "OPTIONS": {}, 
+                "PASSWORD": "py3_password", 
+                "PORT": "3306", 
+                "USER": "py3_admin"
+            }
+        }, 
+        "DEFAULT_FILE_STORAGE": "storages.backends.s3boto3.S3Boto3Storage", 
+        "DJFS": {
+            "type": "osfs",
+            "directory_root": "/edx/var/edxapp/xblock/scorm",
+            "url_root": "/xblock"
+        }, 
+        "DOC_STORE_CONFIG": {
+            "collection": "modulestore", 
+            "connectTimeoutMS": 2000, 
+            "db": "py3_edxapp", 
+            "host": [
+                "mongodb.everlearn.svc.cluster.local"
+            ], 
+            "password": "py3_password", 
+            "port": 27017, 
+            "read_preference": "PRIMARY", 
+            "replicaSet": "", 
+            "socketTimeoutMS": 3000, 
+            "ssl": false, 
+            "user": "py3_admin"
+        }, 
+        "ECOMMERCE_API_SIGNING_KEY": "SET-ME-PLEASE",
+        "EDX_OBJECTS_MONGODB_SETTINGS": {
+            "programs": {
+                "db": "py3_edxapp",
+                "host": [
+                    "mongodb.everlearn.svc.cluster.local"
+                ],
+                "port": 27017,
+                "user": "py3_admin",
+                "password": ""
+            }
+        },
+        "ENTERPRISE_REPORTING_SECRET": "0000000000000000", 
+        "ENTERPRISE_SERVICE_WORKER_USERNAME": "enterprise_worker", 
+        "EVENT_TRACKING_SEGMENTIO_EMIT_WHITELIST": [], 
+        "FACEBOOK_API_VERSION": "v2.1", 
+        "FACEBOOK_APP_ID": "FACEBOOK_APP_ID", 
+        "FACEBOOK_APP_SECRET": "FACEBOOK_APP_SECRET", 
+        "MODULESTORE": {
+            "default": {
+                "ENGINE": "xmodule.modulestore.mixed.MixedModuleStore", 
+                "OPTIONS": {
+                    "mappings": {}, 
+                    "stores": [
+                        {
+                            "DOC_STORE_CONFIG": {
+                                "collection": "modulestore", 
+                                "connectTimeoutMS": 2000, 
+                                "db": "py3_edxapp", 
+                                "host": [
+                                    "mongodb.everlearn.svc.cluster.local"
+                                ], 
+                                "password": "py3_password", 
+                                "port": 27017, 
+                                "read_preference": "PRIMARY", 
+                                "replicaSet": "", 
+                                "socketTimeoutMS": 3000, 
+                                "ssl": false, 
+                                "user": "py3_admin"
+                            }, 
+                            "ENGINE": "xmodule.modulestore.split_mongo.split_draft.DraftVersioningModuleStore", 
+                            "NAME": "split", 
+                            "OPTIONS": {
+                                "default_class": "xmodule.hidden_module.HiddenDescriptor", 
+                                "fs_root": "/edx/var/edxapp/data", 
+                                "render_template": "edxmako.shortcuts.render_to_string"
+                            }
+                        }, 
+                        {
+                            "DOC_STORE_CONFIG": {
+                                "collection": "modulestore", 
+                                "connectTimeoutMS": 2000, 
+                                "db": "py3_edxapp", 
+                                "host": [
+                                    "mongodb.everlearn.svc.cluster.local"
+                                ], 
+                                "password": "py3_password", 
+                                "port": 27017, 
+                                "read_preference": "PRIMARY", 
+                                "replicaSet": "", 
+                                "socketTimeoutMS": 3000, 
+                                "ssl": false, 
+                                "user": "py3_admin"
+                            }, 
+                            "ENGINE": "xmodule.modulestore.mongo.DraftMongoModuleStore", 
+                            "NAME": "draft", 
+                            "OPTIONS": {
+                                "default_class": "xmodule.hidden_module.HiddenDescriptor", 
+                                "fs_root": "/edx/var/edxapp/data", 
+                                "render_template": "edxmako.shortcuts.render_to_string"
+                            }
+                        }
+                    ]
+                }
+            }
+        }, 
+        "PARSE_KEYS": {}, 
+        "SECRET_KEY": "SET-ME-PLEASE", 
+        "SEGMENT_KEY": null, 
+        "SESSION_INACTIVITY_TIMEOUT_IN_SECONDS": 3600,
+        "SOCIAL_AUTH_SAML_SP_PRIVATE_KEY_DICT": {}, 
+        "SOCIAL_AUTH_SAML_SP_PUBLIC_CERT_DICT": {},
+        "SWIFT_AUTH_URL": null, 
+        "SWIFT_AUTH_VERSION": null, 
+        "SWIFT_KEY": null, 
+        "SWIFT_REGION_NAME": null, 
+        "SWIFT_TEMP_URL_DURATION": 1800, 
+        "SWIFT_TEMP_URL_KEY": null, 
+        "SWIFT_TENANT_ID": null, 
+        "SWIFT_TENANT_NAME": null, 
+        "SWIFT_USERNAME": null, 
+        "SWIFT_USE_TEMP_URLS": false, 
+        "XQUEUE_INTERFACE": {
+            "basic_auth": [
+                "edx", 
+                "edx"
+            ], 
+            "django_auth": {
+                "password": "password", 
+                "username": "lms"
+            }, 
+            "url": "http://localhost:18040"
+        }, 
+        "YOUTUBE_API_KEY": "PUT_YOUR_API_KEY_HERE", 
+        "ZENDESK_API_KEY": "", 
+        "ZENDESK_OAUTH_ACCESS_TOKEN": "", 
+        "ZENDESK_USER": ""
+    }
+kind: ConfigMap
+metadata:
+  annotations:
+    use-subpath: "true"
+  labels:
+    io.kompose.service: cms
+  name: cms-cm1

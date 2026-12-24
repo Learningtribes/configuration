@@ -25,7 +25,7 @@ RUN rm -rf /theme/.git
 #FROM python:3.13
 FROM python:3.13-slim
 
-RUN useradd -G www-data -m cms
+RUN useradd -u 1000 -G www-data -m edxapp
 #RUN apt-get update && apt-get install -y libsasl2-dev libldap2-dev libssl-dev gettext libxml2-dev libxmlsec1-dev libxslt1-dev libxmlsec1t64-openssl xmlsec1 libglib2.0-0t64 libx11-6 libxext6 libxrender1 graphviz && rm -rf /var/lib/apt/lists/*
 RUN apt-get update && apt-get install -y --no-install-recommends git libsasl2-dev libldap2-dev libssl-dev gettext libxml2-dev libxmlsec1-dev libxslt1-dev libxmlsec1t64-openssl xmlsec1 pkg-config default-libmysqlclient-dev curl build-essential libglib2.0-0t64 libx11-6 libxext6 libxrender1 graphviz && rm -rf /var/lib/apt/lists/*
 RUN mkdir -p /var/log/cms /edx/app/edxapp /edx/app/edxapp/themes /edx/var/edxapp/staticfiles /edx/var/edxapp/data /edx/var/log/edx/cms /edx/var/log/tracking
@@ -39,17 +39,17 @@ COPY patch_logsettings.py3 /tmp/patch_logsettings.py
 COPY requirements.py3 /edx/app/edxapp/edx-platform/requirements.txt
 COPY lms_asset.py /edx/app/edxapp/edx-platform/lms/envs/asset.py
 COPY cms_asset.py /edx/app/edxapp/edx-platform/cms/envs/asset.py
-RUN chown -R cms:cms /var/log/cms /edx/app/edxapp /edx/var/edxapp /edx/var/log
+RUN chown -R edxapp:edxapp /var/log/cms /edx/app/edxapp /edx/var/edxapp /edx/var/log
 
 
-USER cms
-ENV NVM_DIR="/home/cms/.nvm"
+USER 1000
+ENV NVM_DIR="/home/edxapp/.nvm"
 RUN curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.1/install.sh | bash
 RUN echo 'export NVM_DIR="$HOME/.nvm"' >> ~/.bashrc \
     && echo '[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"' >> ~/.bashrc
 RUN . "$NVM_DIR/nvm.sh" \
     && nvm install 16.20.2
-ENV PATH="/home/cms/.local/bin:/home/cms/.nvm/versions/node/v16.20.2/bin:/edx/app/edxapp/edx-platform/node_modules/.bin:$PATH"
+ENV PATH="/home/edxapp/.local/bin:/home/edxapp/.nvm/versions/node/v16.20.2/bin:/edx/app/edxapp/edx-platform/node_modules/.bin:$PATH"
 ENV LANG="en_US.UTF-8"
 ENV SKIP_WS_MIGRATIONS="1"
 ENV NO_PREREQ_INSTALL="1"

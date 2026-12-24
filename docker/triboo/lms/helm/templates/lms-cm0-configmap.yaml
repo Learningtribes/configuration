@@ -274,6 +274,7 @@ data:
         "LOCAL_LOGLEVEL": "INFO", 
         "LOGGING_ENV": "sandbox", 
         "LOG_DIR": "/edx/var/log/edx", 
+        "LOG_DESTINATION": "console",
         "LTI_AGGREGATE_SCORE_PASSBACK_DELAY": 900, 
         "LTI_USER_EMAIL_DOMAIN": "lti.example.com", 
         "MAILCHIMP_NEW_USER_LIST_ID": null, 

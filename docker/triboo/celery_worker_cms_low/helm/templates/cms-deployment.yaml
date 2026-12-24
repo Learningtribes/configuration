@@ -1,0 +1,50 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  annotations:
+    kompose.cmd: kompose --file docker-compose.yml convert --chart --out everlearn
+    kompose.version: 1.38.0 (HEAD)
+  labels:
+    io.kompose.service: celery-worker-cms-low
+  name: celery-worker-cms-low
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      io.kompose.service: celery-worker-cms-low
+  strategy:
+    type: Recreate
+  template:
+    metadata:
+      annotations:
+        kompose.cmd: kompose --file docker-compose.yml convert --chart --out everlearn
+        kompose.version: 1.38.0 (HEAD)
+      labels:
+        io.kompose.service: celery-worker-cms-low
+    spec:
+      containers:
+        - image: localhost/local/celery-worker-cms-low:py3
+          name: celery-worker-cms-low
+          volumeMounts:
+            - mountPath: /edx/app/edxapp/cms.env.json
+              name: cms-cm0
+              readOnly: true
+              subPath: cms.env.json
+            - mountPath: /edx/app/edxapp/cms.auth.json
+              name: cms-cm1
+              readOnly: true
+              subPath: cms.auth.json
+      restartPolicy: Always
+      volumes:
+        - configMap:
+            items:
+              - key: cms.env.json
+                path: cms.env.json
+            name: cms-cm0
+          name: cms-cm0
+        - configMap:
+            items:
+              - key: cms.auth.json
+                path: cms.auth.json
+            name: cms-cm1
+          name: cms-cm1

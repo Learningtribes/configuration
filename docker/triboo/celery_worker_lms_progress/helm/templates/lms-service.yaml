@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: Service
+metadata:
+  annotations:
+    kompose.cmd: kompose --file docker-compose.yml convert --chart --out everlearn
+    kompose.version: 1.38.0 (HEAD)
+  labels:
+    io.kompose.service: celery-worker-lms-progress
+  name: celery-worker-lms-progress
+spec:
+  selector:
+    io.kompose.service: celery-worker-lms-progress

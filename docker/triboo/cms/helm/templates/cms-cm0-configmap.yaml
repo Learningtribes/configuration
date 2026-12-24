@@ -265,6 +265,7 @@ data:
         "LOCAL_LOGLEVEL": "INFO", 
         "LOGGING_ENV": "sandbox", 
         "LOG_DIR": "/edx/var/log/edx", 
+        "LOG_DESTINATION": "console",
         "MAINTENANCE_BANNER_TEXT": "Sample banner message", 
         "MAX_FAILED_LOGIN_ATTEMPTS_ALLOWED": 30, 
         "MEDIA_ROOT": "/edx/var/edxapp/media/", 
